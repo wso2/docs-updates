@@ -1,118 +1,61 @@
-# WSO2 Updates Documentation
----
-This is the documentation for the approaching release of WSO2 Updates 2.0.0. Please note that this documentation is work in progress.
+# docs-updates
 
-To see the **latest released documentation** for the WSO2 Updates, go to: [https://updates.docs.wso2.com/en/latest/](https://updates.docs.wso2.com/en/latest/)
+The Updates documentation for Choreo Labs Docs, published at https://choreolabs.com/documentation.
 
-## Run the project locally
+## Write on `docs-v2`
 
-### Step 1 - Install Python
+Write on `docs-v2`, and open your pull requests to it. That is the content Choreo Labs Docs is built from.
 
-If you are using MacOS, you probably already have a version of Python installed on your machine. You can verify this by running the following command.
+The legacy branches keep the old site until it goes offline. Nothing converts them any more: a change made on a legacy branch after its cutover tag does not reach Choreo Labs Docs. Make that change on `docs-v2` too.
 
-```shell
-$ python --version
-Python 2.7.2
+| Legacy branch | Converted up to the tag |
+|---|---|
+| `master` | `docs-v2-cutover/master` |
+
+To list the changes made on a legacy branch after its cutover tag:
+
+```bash
+git fetch origin --tags
+git log --oneline docs-v2-cutover/master..origin/master
 ```
 
-If your version of Python is Python 2.x.x, you also need to install Python3. This is because the PDF plugin only supports Python3. Follow the instructions in [this guide](https://docs.python-guide.org/starting/install3/osx/) to install Python3 properly.
+## Layout
 
-After completing the above, you will have two versions of Python on your machine; a version of python2 and a version of python3.
+| Branch | Doc space folder | Edition folders |
+|---|---|---|
+| `docs-v2` | `updates/` | `2.0.0/` (Updates 2.0.0) |
 
-### Step 2 - Install Pip
->
-> **INFO**
->
-> If pip is not already installed on your machine, download `get-pip.py` to install pip for the first time. Then run the following command to install it:
-> ```shell
-> $ python get-pip.py
-> ```
->
+Each Doc space folder holds:
 
-Pip is most likely installed by default. However, you may need to upgrade pip to the latest version:
+- `docspace.yaml`, the Doc space manifest: its Editions, their order and its menus.
+- One Edition folder per Edition, each with:
+  - `edition.yaml`: which Edition the folder is (Doc space, id, name, variables). The tools read this file, not the folder's name or the branch's name.
+  - `docs/`: the pages. The folders are the menu.
+  - `assets/`: images and downloads.
+  - `redirects.yaml`: pages that moved.
 
-```shell
-$ pip install --upgrade pip
+A `next/` folder is the next version, not published yet.
+
+## Preview your change
+
+You need Node.js 22 or later. No login is needed: the tools are the public npm package `@choreolabs/docs`.
+
+```bash
+npx @choreolabs/docs preview <doc space>/<edition folder>
 ```
 
-### Step 3 - Install the pip packages
+For example, `npx @choreolabs/docs preview updates/2.0.0`. It serves the Edition at http://localhost:3000, in the menus of the published site, and reloads when you save.
 
-1. Navigate to the `<language-folder>/` folder.
+## Check your change
 
-    ```shell
-    $ cd docs-updates/en
-    ```
+```bash
+npx @choreolabs/docs check <doc space>/<edition folder> --base origin/docs-v2
+```
 
-2. Install the required pip packages.
+It runs the checks a pull request runs. The last line says `Result: pass` or `Result: fail`. Pull requests have no automatic checks yet; they come with the next Platform release.
 
-    This will install MkDocs and the required theme, extensions, and plugins.
+## Help
 
-    - If you are using Python2, use the following command:
+`npx @choreolabs/docs help` lists the tasks and the commands; `npx @choreolabs/docs help write-a-page` is the place to start. Agents: see `AGENTS.md`.
 
-      ```shell
-      $ pip install -r requirements.txt
-      ```
-
-    - If you are using Python3, use the following command:
-
-      ```shell
-      $ pip3 install -r requirements.txt
-      ```
-
-### Step 4 - Run MkDocs
-
-Follow the steps below to clone the Updates documentation GitHub repository and to run the site on your local server.
-
-1. Fork the GitHub repository: `https://github.com/wso2/docs-updates.git`
-2. Navigate to the place where you want to clone the repo.
-
-    Git clone the forked repository.
-
-    ```shell
-    $ git clone https://github.com/[git-username]/docs-updates.git
-    ```
-
-3. Navigate to the folder containing the repo that you cloned in step 4.1 on a terminal window.
-
-    For example:
-
-    ```shell
-    $ cd docs-updates/<Language-folder>/
-    ```
-
-    ```shell
-    $ cd docs-updates/en/
-    ```
-
-4. Run the following command to start the server and view the site on your local server.
-
-    ```shell
-    $ mkdocs serve
-    ```
-
-    > **NOTE:**
-    >
-    > If you are making changes and want to see them on the fly, run the following command to start the server and view the site on your local server.
-    > 1. Navigate to the `mkdocs.yml` file.
-    > 2. Change the following configuration to `false` as shown below. 
-    >     ```
-    >     #Breaks build if there's a warning
-    >     strict: false
-    >     ```
-    > 3. Run the following command to start the server and to make the server load only the changed items and display the changes faster. 
-    >
-    >    `mkdocs serve --dirtyreload`
-  
-5. Open the following URL on a new browser window to view the WSO2 Updates documentation site locally.
-
-    [http://localhost:8000/getting-started/overview/](http://localhost:8000/getting-started/overview/)
-
-> **NOTE:**
->
-> If you were running the `mkdocs serve --dirtyreload` command to run the MkDocs server, make sure to change the configuration in the `mkdocs.yml` file as follows before sending a pull request.
->
-> `strict: true` 
-
-## License
-
-Licenses this source under the Apache License, Version 2.0 ([LICENSE](LICENSE)), You may not use this file except in compliance with the License.
+Licensed under the Apache License 2.0 (`LICENSE`).

@@ -1,0 +1,18 @@
+---
+title: Using Docker images to receive Updates
+description: Follow the steps given below to receive Choreo Labs Updates using Docker images.  # generated from the first paragraph; a writer should improve it
+type: "how-to"
+sidebar_position: 1
+slug: "/how-to-use-docker-images-to-receive-updates"
+---
+
+Follow the steps given below to receive Choreo Labs Updates using Docker images.<br />
+  1. All Docker images in the [Choreo Labs Private Docker registry](https://docker.wso2.com/) adhere to a special image tagging format. Read more on  [Docker versioning tags](./using-choreo-labs-docker-images.mdx).<br />
+  2. Then decide on the correct Docker image tag(s).<br />
+  3. Run all the security and compliance test(s) on the selected Docker image. After verifying, add the same to your own private Docker registry.<br />
+  4. Rollout the Docker image into a lower environment and test well.<br />
+  5. Use this image in other deployments as required.<br />
+
+:::note
+<ins>Docker Image Release Frequency</ins> : Docker images with updates are <strong>released weekly</strong> to the [Choreo Labs Private Docker registry](https://docker.wso2.com/). Furthermore, the registry retains only the latest Docker images, with older images being periodically removed. Please refer to the Image Retention Policy for more details
+:::

@@ -1,0 +1,303 @@
+---
+title: Troubleshooting Guide
+description: Unable to connect to Choreo Labs Update  # generated from the first paragraph; a writer should improve it
+type: "how-to"
+sidebar_position: 9
+---
+
+### Troubleshooting Updates
+<table>
+  <colgroup>
+  </colgroup>
+  <thead>
+    <tr>
+      <th>
+
+        Error Message
+
+      </th>
+      <th>
+
+        Explanation
+
+      </th>
+      <th>
+
+        Resolution
+
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+
+        Unable to connect to Choreo Labs Update
+
+      </td>
+      <td>
+
+        The Update Tool is not able to connect to the Choreo Labs Update Server due to a network failure or the server response is not successful.
+
+      </td>
+      <td>
+
+        Check your network connection. If the connection is still failing, please report to Choreo Labs at [https://choreolabs.com/contact](https://choreolabs.com/contact)
+
+        Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in \`updates/logs\` in the product directory.
+
+      </td>
+    </tr>
+    <tr>
+      <td>
+
+        File validation failed
+
+      </td>
+      <td>
+
+        Local modifications have been made to the file being updated.
+
+      </td>
+      <td>
+
+        If the update command is being executed, delete the content in the \<UpdatesHome\>/updates (~/.wso2-updates/updates) directory and run the update tool again.
+
+        If the hotfix command is being executed, download the hotfix file again and run the update tool against the newly-downloaded file.
+
+        If the connection is still failing, please report to Choreo Labs at [https://choreolabs.com/contact](https://choreolabs.com/contact)
+
+        Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.
+
+      </td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+      <td>Error while downloading update file from UpdateFileURL</td>
+      <td>The Update Tool is unable to download an update file from the Choreo Labs Update service due to a server error.</td>
+      <td>Try running the update tool again. If the command continues to fail, please report to Choreo Labs at [https://choreolabs .com/contact](https://choreolabs.com/contact). Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.</td>
+    </tr>
+    <tr>
+      <td>Unable to get MD5 hash of file</td>
+      <td>The update tool is unable to find the md5sum value of the file.</td>
+      <td>Try running the update tool again. If the command continues to fail, please report to Choreo Labs at [https://choreolabs .com/contact](https://choreolabs.com/contact). Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.</td>
+    </tr>
+    <tr>
+      <td>Update configurations are not loaded</td>
+      <td>Update tool has encountered an error while loading the configuration values from the config file.</td>
+      <td>Try running the update tool again. If the command continues to fail, please report to Choreo Labs at [https://choreolabs .com/contact](https://choreolabs.com/contact). Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.</td>
+    </tr>
+    <tr>
+      <td>Error while initializing updates config file</td>
+      <td>Update tool encountered an error while being executed for the first time.</td>
+      <td>Try running the update tool again. If the command continues to fail, please report to Choreo Labs at [https://choreolabs .com/contact](https://choreolabs.com/contact). Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.</td>
+    </tr>
+    <tr>
+      <td>Invalid credentials</td>
+      <td>The credentials provided are not valid. If the Choreo Labs account was created recently, the reason for the login failure may be that the credentials are not synced with the Choreo Labs Update Server.</td>
+      <td>Try again by providing the correct credentials. If your account was created a short while back, you might have to wait. If authentication is still failing, please report to Choreo Labs at [https://choreolabs.com/contact](https://choreolabs.com/contact). Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.</td>
+    </tr>
+    <tr>
+      <td>Username or password cannot be empty</td>
+      <td>The update tool is executed without providing values to the username or password.</td>
+      <td>Provide your credentials for the Username and Password and try again.</td>
+    </tr>
+    <tr>
+      <td>Unable to parse JSON file</td>
+      <td>Error while reading JSON file while running the update tool when updating or applying hotfix.</td>
+      <td>
+
+        Unable to parse config.json: Check the JSON file at \<ProductHome\>/updates/config.json and fix issues with formatting.
+
+        Unable to parse update.json: Remove the content in the \<UpdatesHome\>/updates (~/.wso2-updates/updates) directory and run the update tool again .
+
+        Unable to parse hotfix.json: Download the hotfix file and apply the hotfix to the newly-downloaded file.
+
+        If the error still persists, please report the issue to [https://choreolabs.com/contact.](https://choreolabs.com/contact)
+
+        Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.
+
+      </td>
+    </tr>
+    <tr>
+      <td>Unable to identify the product</td>
+      <td>The update tool cannot identify the product it will be updating if the `product.txt` file is absent **or** if the information in the `product.txt`is been altered.</td>
+      <td>Make sure that the \<ProductHome\>/updates/product.txt file exists and the file contains valid product information.</td>
+    </tr>
+    <tr>
+      <td>Only one service can be enabled at a given time</td>
+      <td>The configuration has enabled multiple services.</td>
+      <td>Check the \<ProductHome\>/updates/config.json file</td>
+    </tr>
+    <tr>
+      <td>Unable to revert as backups could not be found</td>
+      <td>The backup that was taken previously is no longer available in the location the backup was taken to.</td>
+      <td>Check for the backup directory from the config file at \<ProductHome\>/updates/config.json and check if any modifications were made to that environment.</td>
+    </tr>
+    <tr>
+      <td>Cannot revert because the backup directory has been modified.</td>
+      <td>The state of the backup is different from when it was taken.</td>
+      <td>Check for the backup directory from the config file at \<ProductHome\>/updates/config.json and check if the content of the backup is valid. If so, manually copy the directory to the current product setup.</td>
+    </tr>
+    <tr>
+      <td>Invalid update level</td>
+      <td>The current update level contains an invalid value.</td>
+      <td>Check if the configuration file in \<ProductHome\>/updates/config.json has been modified manually to contain an invalid value such as a non-numeric value for the update level.</td>
+    </tr>
+    <tr>
+      <td>Invalid requested update level</td>
+      <td>The update level provided along with the --level flag is invalid.</td>
+      <td>
+
+        Check if a valid product version or non-numeric characters are provided for the update level. eg:
+
+        \* level 3.1.0.4
+
+        \* level 4
+
+      </td>
+    </tr>
+    <tr>
+      <td>Insufficient disk space</td>
+      <td>The machine does not have sufficient space to update the product.</td>
+      <td>Clear some disk space in the machine and run the update tool again. For more information on the issue please refer the [Best Practices page](./best-practices.mdx)</td>
+    </tr>
+    <tr>
+      <td>Error while extracting downloaded clients</td>
+      <td>An error occurred while the update tool is updating itself.</td>
+      <td>
+
+        Check if the update tool has permissions to execute files in the \<UpdatesHome\>/updates (~/.wso2-updates/updates by default) directory and run the update tool again.
+
+        If the error still persists, please report the issue to [https://choreolabs.com/contact](https://choreolabs.com/contact).
+
+        Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.
+
+      </td>
+    </tr>
+    <tr>
+      <td>Invalid hotfix name</td>
+      <td>The hotfix being applied contains an invalid name.</td>
+      <td>
+
+        Download the hotfix again and run the apply-hotfix command.
+
+        If the error still persists, please report the issue to [https://choreolabs.com/contact](https://choreolabs.com/contact).
+
+        Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in updates/logs in the product directory.
+
+      </td>
+    </tr>
+    <tr>
+      <td>Backup directory \<backup_directory\> cannot be inside the product directory \<product_directory\>.</td>
+      <td>Backup and the product pack location cannot be same.</td>
+      <td>
+
+        Change the backup location to a new location that is not within the product pack. For more details on changing the backup location refer [how to change the backup location](./faq.mdx)
+
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+### Permission Restrictions
+You may encounter the following error messages due to permission restrictions at an OS level.
+
+| Error Message | Explanation |  |
+| --- | --- | --- |
+| Unable to create directory | The update tool is unable to create the specified directory in the relevant location. |  |
+| Unable to open file | The update tool is unable to open a file in the relevant location. |  |
+| Unable to read file | The update tool is unable to read a file in the relevant location. |  |
+| Unable to read directory | The update tool is unable to read the content of the directory in the relevant location. |  |
+| Unable to write to file | The update tool is unable to write to a file in the relevant location. |  |
+| Unable to create file | The update tool is unable to create a file in the relevant location. |  |
+| Unable to close file | The update tool is unable to close the file at a relevant location. |  |
+| Unable to delete file | The update tool is unable to delete the file at a relevant location. |  |
+| Unable to move file | The update tool is unable to move the relevant file to a specified location. |  |
+| Unable to delete the file | The update tool is unable to delete a file in the specified location. |  |
+| Error while writing updates configurations to file | An error occurred while the update tool is modifying its configurations. |  |
+| Unable to get the size of the directory | An error occurred while attempting to get the size of a directory. |  |
+| Error while writing updates configurations to file | An error occurred while modifying the configurations of the update tool. |  |
+| Error while deleting product directory | An error has occurred while attempting to delete a product directory. This occurs during a revert process. |  |
+
+If you encounter any of the above listed OS related issue:
+
+* Check the OS-level permissions for creating directories in the relevant locations. 
+
+:::note[Infor]
+You can enable permission to create directories in the &lt;UpdatesHome&gt; directory (~/.wso2-updates by 
+default).
+:::
+
+* Check the available disc space and free some space if the available space is insufficient.
+
+* If the error occurs even after enabling the above permissions, please report to Choreo Labs by accessing the  [Contact page](https://choreolabs.com/contact). 
+Please be sure to attach the details of the error when you report it. You can get the details by getting the log files in `updates/logs` in the product directory.
+
+### Troubleshooting the Update Tool Setup
+<table>
+  <thead>
+    <tr>
+      <th>
+
+        Error Message
+
+      </th>
+      <th>
+
+        Explanation
+
+      </th>
+      <th>
+
+        Resolution
+
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+
+        Product does not support the current system's OS and architecture
+
+      </td>
+      <td>
+
+        The product pack is not compatible with the OS and architecture of the system. Hence, there's no supported Update Tool available.
+
+      </td>
+      <td>
+
+        Most likely scenario for this error is that the architecture of the system is ARM64 (AArch64) based, since the AMD64 (x86-64) architecture is supported by all Choreo Labs products. (as of 2025-03-01)
+
+        If the system is ARM64 based and has an x86-64 compatibility layer (e.g. "Rosetta" on MacOS), use the corresponding x86-64 Update Tool for the system OS.
+
+        To fetch the x86-64 Update Tools, execute the Update Tool setup script with the \[\`-a\` option\](../update-tool-setup-usage-guide/#options) to set up all the Update Tools supported by the product.
+
+        If still unable to set up the Update Tool, please contact support via the Choreo Labs \[Contact page\](https://choreolabs.com/contact).
+
+      </td>
+    </tr>
+    <tr>
+      <td>
+
+        No Update Tool binaries available for the product
+
+      </td>
+      <td>
+
+        The setup script failed to fetch any product compatible Update Tools when executed with the \[\`-a\` option\](../update-tool-setup-usage-guide/#options).
+
+      </td>
+      <td>
+
+        Ideally, this error should not occur, as all Choreo Labs products support the AMD64 (x86-64) architecture (as of 2025-03-01) and the corresponding Update Tool binaries should be available for download.
+
+        If this issue is encountered, please contact support via the Choreo Labs \[Contact page\](https://choreolabs.com/contact).
+
+      </td>
+    </tr>
+  </tbody>
+</table>
