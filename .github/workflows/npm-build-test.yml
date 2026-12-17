@@ -9,6 +9,9 @@ permissions:
   contents: read
 env:
   VERSION: 0.10.0
+  # choreolabs.com answers non-browser clients with a Cloudflare challenge (403),
+  # so this test reads production's manifest.json (run cl011) from a file.
+  WSO2_DOCS_PUBLISHED_MANIFEST: ${{ github.workspace }}/ci-test/published-manifest.json
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +30,7 @@ jobs:
           wso2-docs help | head -1
       - name: Build each Edition folder (release build)
         run: |
-          for ed in $(find . -name edition.yaml -not -path './node_modules/*' -exec dirname {} \; | sort); do
+          for ed in $(find . -name edition.yaml -not -path './node_modules/*' -not -path './ci-test/*' -exec dirname {} \; | sort); do
             out="dist/${ed#./}"
             echo "::group::build $ed"
             wso2-docs build "$ed" --env production --branch docs-v2 --out "$out"
