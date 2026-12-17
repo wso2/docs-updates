@@ -1,0 +1,48 @@
+# Test: build and check this repo's Edition in GitHub Actions with the public
+# package @choreolabs/docs from npmjs.com (no Platform checkout, no secret).
+name: Docs build test (npm package)
+on:
+  push:
+    branches: [ci/npm-build-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  VERSION: 0.10.0
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install @choreolabs/docs from npmjs.com
+        run: |
+          npm install --global --ignore-scripts "@choreolabs/docs@$VERSION"
+          npm view "@choreolabs/docs@$VERSION" version gitHead dist.tarball
+          wso2-docs help | head -1
+      - name: Build each Edition folder (release build)
+        run: |
+          for ed in $(find . -name edition.yaml -not -path './node_modules/*' -exec dirname {} \; | sort); do
+            out="dist/${ed#./}"
+            echo "::group::build $ed"
+            wso2-docs build "$ed" --env production --branch docs-v2 --out "$out"
+            echo "::endgroup::"
+            echo "- built \`$ed\`: $(find "$out" -name index.html | wc -l) pages" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - name: Check each build (the release build's blocking checks)
+        run: |
+          status=0
+          for ed in $(find . -name edition.yaml -not -path './node_modules/*' -not -path './dist/*' -exec dirname {} \; | sort); do
+            wso2-docs check "$ed" --release --build-dir "dist/${ed#./}" --annotate "${ed#./}/" || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        with:
+          name: built-sites
+          path: dist
+          retention-days: 7
