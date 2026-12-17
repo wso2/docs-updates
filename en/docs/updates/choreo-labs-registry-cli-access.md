@@ -36,6 +36,8 @@ For a CI/CD pipeline, use a **service token** instead. A service token is issued
 2. Store the **Token Secret** as a secret in your pipeline. It is displayed only once, when the token is generated.
 3. Use the **Token Name** and **Token Secret** as the username and password in the `docker login` or `harbor login` commands below.
 
+A service token remains valid until it is revoked or the subscription expires, rather than expiring on a fixed schedule. See [Understanding Tokens](understanding-tokens.md) for how the two token types differ.
+
 !!! Note
     Re-generating a token's secret immediately invalidates the previous secret. Update every pipeline that uses the token at the same time, otherwise image pulls from those pipelines start failing with an authentication error.
 
