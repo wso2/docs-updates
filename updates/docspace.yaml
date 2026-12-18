@@ -6,7 +6,7 @@ displayName: Updates
 home: support
 owners:
   team: updates-docs
-repo: hevayo/docs-updates
+repo: wso2/docs-updates
 editLinks: true
 issues:
   repo: wso2/docs-updates
