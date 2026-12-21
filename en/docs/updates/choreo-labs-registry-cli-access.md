@@ -26,6 +26,21 @@ If your environment restricts outbound network access through a firewall or prox
    
 Please refer to the [Registry Token Management](registry-token-management.md) section for additional information.
 
+### Tokens for Automated Pipelines
+
+The steps above generate a **user token**, which is tied to your own portal account and suits interactive use from your terminal.
+
+For a CI/CD pipeline, use a **service token** instead. A service token is issued for a service account that has no Support Portal access of its own, so the pipeline does not depend on an individual's portal account:
+
+1. Ask a project administrator to generate a **service token** for the service user the pipeline runs as. See [Generate Service Token](registry-token-management-admin.md#generate-service-token).
+2. Store the **Token Secret** as a secret in your pipeline. It is displayed only once, when the token is generated.
+3. Use the **Token Name** and **Token Secret** as the username and password in the `docker login` or `harbor login` commands below.
+
+A service token remains valid until it is revoked or the subscription expires, rather than expiring on a fixed schedule. See [Understanding Tokens](understanding-tokens.md) for how the two token types differ.
+
+!!! Note
+    Re-generating a token's secret immediately invalidates the previous secret. Update every pipeline that uses the token at the same time, otherwise image pulls from those pipelines start failing with an authentication error.
+
 ## Docker CLI
 
 The Docker CLI is the standard method for authenticating and pulling images from the Choreo Labs Container Registry. Use this method for straightforward image pull operations.
