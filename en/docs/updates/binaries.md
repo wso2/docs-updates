@@ -18,6 +18,7 @@ Binary distributions and dockerfiles are provided for the following Choreo Labs 
 | API Platform API Portal & MCP Hub | 1.0.0 |
 | API Manager (APIM) | 4.7.0, 4.6.0 |
 | Identity Server (IS) | 7.3.0, 7.2.0, 7.1.0, 7.0.0|
+| Integrator: MI | 4.7.0, 4.6.0|
 
 We are initially introducing this approach for the products and versions listed above. Support for additional products and versions will be introduced progressively as we extend this distribution model across the Choreo Labs product portfolio. If you need the binary distribution for any other product versions, please reach out to us via the customer portal
 
@@ -75,6 +76,7 @@ Ensure that you use the correct project name and product repository path when do
 | WSO2 API Platform | [wso2-api-platform](https://registry.wso2.com/harbor/projects/71/repositories) |
 | WSO2 API Manager | [wso2-apim](https://registry.wso2.com/harbor/projects/3/repositories) |
 | WSO2 Identity Server | [wso2-is](https://registry.wso2.com/harbor/projects/7/repositories) |
+| WSO2 Integrator: MI | [wso2-integrator](https://registry.wso2.com/harbor/projects/5/repositories) |
 
 For example, the binary repository for the API Gateway is `registry.wso2.com/wso2-api-platform/binaries/api-gateway`.
 Choose the full binary repository reference and a confirmed available version tag. Set an output directory where ORAS will save the downloaded package.
@@ -106,8 +108,9 @@ Choose the repository in the following table and follow its README.
 | API Platform API Portal & MCP Hub | [API Portal Dockerfiles](https://github.com/wso2/api-platform/tree/main/docker/api-portal) |
 | API Manager (APIM) | [API Manager Dockerfiles](https://github.com/wso2/docker-apim) |
 | Identity Server (IS) | [Identity Server Dockerfiles](https://github.com/wso2/docker-is) |
+| Integrator: MI | [Integrator: MI Dockerfiles](https://github.com/wso2/docker-ei) |
 
-Use Dockerfiles matching the product release and record the repository revision used for the build. For API Manager and Identity Server, use the version-specific instructions in their linked repositories.
+Use Dockerfiles matching the product release and record the repository revision used for the build. For API Manager, Identity Server and Integrator: MI, use the version-specific instructions in their linked repositories.
 
 ## Changing the base image
 
